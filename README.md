@@ -23,35 +23,22 @@ O intuito é permitir **criptografar e descriptografar uma imagem qualquer** no 
 
 - As **imagens devem estar no formato `.bmp`**.  
 - A **imagem-chave (`chave.bmp`)** precisa ter **a mesma quantidade de pixels** que a imagem a ser criptografada.
-- No código `GerarImg.py`, a chave é gerada por padrão com tamanho **300x300**, mas esse valor pode ser alterado diretamente no código.
+- `GerarChave.py` gera uma chave de **300x300** pixels por padrão. Ajuste essa dimensão no script para que corresponda à imagem original.
 
 ---
 
 ## 🚀 Como Executar
 
-1. Crie e ative um ambiente virtual:
-```bash
-   python3 -m venv venv
-```
-2. Ative o ambiente
-```bash
-source venv/bin/activate
-```
-3. Instale as dependências:
-```bash
-   pip install Pillow
-```
-4. Gere a chave:
-```bash
-   python3 GerarImg.py
-```
-5. Criptografe a imagem (a imagem deve estar salva com o nome "teste" e no formato ".bmp")
-```bash
-   python3 Criptografar.py
-```
-7. Descriptografe a imagem:
-```bash
-   python3 Descriptografar.py
+Execute os comandos na pasta `criptografia-imagem/python`. Coloque a imagem BMP original nessa pasta com o nome `teste.bmp`.
+
+```powershell
+cd .\criptografia-imagem\python
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install Pillow
+python GerarChave.py
+python Criptografia.py
+python Descriptografar.py
 ```
 
 
