@@ -24,8 +24,8 @@
 </head>
 <body>
   <div class="app-shell">
-    <aside class="sidebar" aria-label="Navegação principal">
-      <a class="brand" href="#" aria-label="Cifrador, início">
+    <header class="site-header">
+      <a class="brand" href="#workspace" aria-label="Cifrador, início">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none">
             <path d="M7.5 10V7.5a4.5 4.5 0 0 1 9 0V10" />
@@ -37,40 +37,29 @@
         <span class="brand-name">cifrador<span>.</span></span>
       </a>
 
-      <div class="sidebar-section">
-        <p class="sidebar-label">ESPAÇO DE TRABALHO</p>
-        <a class="nav-link active" href="#workspace">
+      <nav class="primary-nav" aria-label="Navegação principal">
+        <a class="nav-link active" href="#workspace" aria-current="page">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5v-13Z"/><path d="M8 8h8M8 12h8M8 16h4"/></svg>
           <span>Criptografia</span>
         </a>
-        <a class="nav-link" href="#como-funciona">
+        <a class="nav-link" href="#como-funciona" aria-label="Como funciona">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.2 1.8c-1.1 1-1.8 1.2-1.8 2.7M12 17h.01"/></svg>
           <span>Como funciona</span>
         </a>
-      </div>
-
-      <div class="sidebar-bottom">
-        <div class="privacy-card">
-          <span class="privacy-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M12 3 19 6v5c0 4.6-2.9 8.3-7 10-4.1-1.7-7-5.4-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
-          </span>
-          <strong>Seus arquivos, sua privacidade</strong>
-          <p>Os arquivos selecionados não são enviados a um servidor.</p>
-        </div>
-        <div class="sidebar-footer">
-          <span class="status-dot"></span>
-          <span>Modo local</span>
-          <span class="version">v1.0</span>
-        </div>
-      </div>
-    </aside>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Alternar para tema escuro" aria-pressed="false" title="Alternar para tema escuro">
+        <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg>
+        <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l-1.42 1.42m11.3-11.3 1.42-1.42"/></svg>
+        <span class="theme-label">Escuro</span>
+      </button>
+    </header>
 
     <main class="main-content" id="workspace">
       <header class="topbar">
         <div class="breadcrumb"><span>Espaço de trabalho</span><span class="breadcrumb-divider">/</span><strong>Criptografia</strong></div>
         <div class="topbar-actions">
           <div class="topbar-status"><span class="status-dot"></span> Seus arquivos não saem do dispositivo</div>
-          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Alternar para tema escuro" aria-pressed="false" title="Alternar para tema escuro">
+          <button class="theme-toggle" type="button" aria-label="Alternar para tema escuro" aria-pressed="false" title="Alternar para tema escuro">
             <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg>
             <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
             <span class="theme-label">Escuro</span>
@@ -78,13 +67,13 @@
         </div>
       </header>
 
-      <section class="page-intro">
-        <div>
+      <section class="page-intro" aria-labelledby="page-title">
+        <div class="hero-copy">
           <div class="eyebrow"><span class="eyebrow-icon">✦</span> CRIPTOGRAFIA DE IMAGENS</div>
-          <h1>Suas imagens, <span>protegidas.</span></h1>
+          <h1 id="page-title">Suas imagens, <span>protegidas.</span></h1>
           <p class="page-description">Criptografe imagens PNG, JPG ou BMP e recupere seus arquivos com a mesma chave. Simples e feito para você.</p>
         </div>
-        <div class="format-chip">
+        <div class="format-chip" aria-label="Formatos aceitos">
           <span class="format-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m5 17 4-4 3 3 2-2 5 4"/></svg>
           </span>
@@ -93,11 +82,11 @@
       </section>
 
       <section class="workspace-grid" aria-label="Ferramenta de criptografia">
-        <div class="form-card">
+        <section class="form-card" aria-labelledby="operation-title">
           <div class="card-heading">
             <div>
               <span class="step-label">PASSO 1</span>
-              <h2>Escolha uma operação</h2>
+              <h2 id="operation-title">Escolha uma operação</h2>
               <p>Selecione o que deseja fazer com sua imagem.</p>
             </div>
             <span class="heading-lock" aria-label="Processamento protegido">
@@ -214,7 +203,7 @@
 
           <div class="notice">
             <span class="notice-icon" aria-hidden="true">i</span>
-            <p><strong>Importante:</strong> a imagem original pode ser PNG, JPG ou BMP; a chave deve ser BMP e ter as mesmas dimensões. O resultado é salvo em BMP, e transparência PNG é aplicada sobre fundo branco. Guarde sua chave em segurança.</p>
+            <p><strong>Importante:</strong> a imagem original pode ser PNG, JPG ou BMP. A chave deve ser BMP e ter as mesmas dimensões; o resultado é salvo em BMP e a transparência PNG é aplicada sobre fundo branco. Uma chave diferente da original não recupera a imagem, mesmo que tenha as mesmas dimensões. Guarde a chave usada na criptografia: sem ela, não é possível recuperar o arquivo.</p>
           </div>
 
           <div class="action-area">
@@ -227,19 +216,32 @@
             <p class="process-status" id="process-status" role="status" aria-live="polite"></p>
             <p class="action-caption">O processamento acontece neste dispositivo; os arquivos não são enviados.</p>
           </div>
-        </div>
+        </section>
 
-        <aside class="side-column">
+        <aside class="side-column" aria-label="Orientações e segurança">
           <section class="info-card" id="como-funciona">
             <div class="info-card-title">
               <span class="info-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m-5-5 5 5 5-5M7 6l5-3 5 3"/></svg></span>
               <h3>Como funciona</h3>
             </div>
-            <ol class="steps-list">
-              <li><span class="list-number">1</span><span><strong>Escolha a operação</strong><small>Criptografe ou recupere uma imagem.</small></span></li>
-              <li><span class="list-number">2</span><span><strong>Adicione seus arquivos</strong><small>Selecione a imagem e a chave BMP.</small></span></li>
-              <li><span class="list-number">3</span><span><strong>Salve o resultado</strong><small>Guarde a imagem gerada com segurança.</small></span></li>
-            </ol>
+            <section class="workflow-guide" id="encrypt-guide" aria-labelledby="encrypt-guide-title">
+              <h4 id="encrypt-guide-title">Para criptografar</h4>
+              <ol class="steps-list">
+                <li><span class="list-number">1</span><span><strong>Selecione Criptografar</strong><small>Escolha essa operação no painel.</small></span></li>
+                <li><span class="list-number">2</span><span><strong>Gerar e baixar chave</strong><small>Crie uma chave BMP com as mesmas dimensões da imagem original.</small></span></li>
+                <li><span class="list-number">3</span><span><strong>Adicione a imagem e a chave</strong><small>Selecione a imagem original e a chave que acabou de baixar.</small></span></li>
+                <li><span class="list-number">4</span><span><strong>Criptografe e salve</strong><small>Clique em “Criptografar imagem” para gerar o arquivo protegido.</small></span></li>
+              </ol>
+            </section>
+            <section class="workflow-guide" id="decrypt-guide" aria-labelledby="decrypt-guide-title" hidden>
+              <h4 id="decrypt-guide-title">Para descriptografar</h4>
+              <ol class="steps-list">
+                <li><span class="list-number">1</span><span><strong>Selecione Descriptografar</strong><small>Alterne para a operação de recuperação.</small></span></li>
+                <li><span class="list-number">2</span><span><strong>Selecione a imagem criptografada</strong><small>Escolha o arquivo BMP que deseja recuperar.</small></span></li>
+                <li><span class="list-number">3</span><span><strong>Adicione a chave correspondente</strong><small>Use exatamente a mesma chave da criptografia.</small></span></li>
+                <li><span class="list-number">4</span><span><strong>Descriptografe e salve</strong><small>Clique em “Descriptografar imagem” para recuperar o arquivo.</small></span></li>
+              </ol>
+            </section>
           </section>
 
           <section class="key-card">

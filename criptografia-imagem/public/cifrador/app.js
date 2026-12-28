@@ -12,6 +12,8 @@ const encryptedImageInput = document.querySelector("#encrypted-image");
 const decryptKeyInput = document.querySelector("#decrypt-key");
 const encryptMode = document.querySelector("#encrypt");
 const decryptMode = document.querySelector("#decrypt");
+const encryptGuide = document.querySelector("#encrypt-guide");
+const decryptGuide = document.querySelector("#decrypt-guide");
 const themeToggle = document.querySelector("#theme-toggle");
 const themeLabel = themeToggle.querySelector(".theme-label");
 const themeColorMeta = document.querySelector("#theme-color");
@@ -55,6 +57,11 @@ function showProcessStatus(message, state) {
   } else {
     delete processStatus.dataset.state;
   }
+}
+
+function updateWorkflowGuide() {
+  encryptGuide.hidden = decryptMode.checked;
+  decryptGuide.hidden = encryptMode.checked;
 }
 
 function encodeRgbBmp(width, height, rgbPixels) {
@@ -329,10 +336,12 @@ document.querySelectorAll(".file-input").forEach((input) => {
 
 [encryptMode, decryptMode].forEach((mode) => {
   mode.addEventListener("change", () => {
+    updateWorkflowGuide();
     showProcessStatus("");
     updateProcessButton();
   });
 });
 
 processButton.addEventListener("click", processSelectedImages);
+updateWorkflowGuide();
 updateProcessButton();
