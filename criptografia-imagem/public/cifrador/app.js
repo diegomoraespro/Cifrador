@@ -12,8 +12,32 @@ const encryptedImageInput = document.querySelector("#encrypted-image");
 const decryptKeyInput = document.querySelector("#decrypt-key");
 const encryptMode = document.querySelector("#encrypt");
 const decryptMode = document.querySelector("#decrypt");
+const themeToggle = document.querySelector("#theme-toggle");
+const themeLabel = themeToggle.querySelector(".theme-label");
+const themeColorMeta = document.querySelector("#theme-color");
 let generatedKeyFile = null;
 let processing = false;
+
+function applyTheme(theme, persist = false) {
+  const isDark = theme === "dark";
+  document.documentElement.dataset.theme = isDark ? "dark" : "light";
+  themeToggle.setAttribute("aria-pressed", String(isDark));
+  themeToggle.setAttribute(
+    "aria-label",
+    `Alternar para tema ${isDark ? "claro" : "escuro"}`,
+  );
+  themeToggle.title = `Alternar para tema ${isDark ? "claro" : "escuro"}`;
+  themeLabel.textContent = isDark ? "Claro" : "Escuro";
+  themeColorMeta.content = isDark ? "#111019" : "#f5f7fb";
+
+  if (persist) {
+    try {
+      localStorage.setItem("cifrador-theme", isDark ? "dark" : "light");
+    } catch (error) {
+      console.warn("A preferência de tema não pôde ser salva.", error);
+    }
+  }
+}
 
 function showKeyStatus(message, state) {
   keyStatus.textContent = message;
@@ -158,6 +182,13 @@ function updateProcessButton() {
   const files = currentFiles();
   processButton.disabled = processing || !files.image || !files.key;
 }
+
+applyTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+themeToggle.addEventListener("click", () => {
+  const nextTheme =
+    document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  applyTheme(nextTheme, true);
+});
 
 async function processSelectedImages() {
   if (processing) {
